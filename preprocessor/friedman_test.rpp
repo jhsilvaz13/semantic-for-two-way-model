@@ -1,0 +1,97 @@
+/* Friedman test ejemplo */
+
+/* Crear un modeloo del test de Friedman con 7 bloques y 4 tratamientos */
+
+# Esto deberia crear una matriz de datos con 7 filas (bloques) y 4 columnas (tratamientos) todo con valores nulos
+# Tambien deberia crear una matriz de adyacencia de 7 filas y 4 columnas con valores 0, que se actualizara cada vez que se actualice el modelo esta es la matriz S
+# Tambien deberia crear una matriz de rangos de 7 filas y 4 columnas con valores 0, que se actualizara cada vez que se actualice el modelo esta es la matriz R
+
+modelo = model (blocks = 7, treatments = 4, alpha = 0.05, type="friedman")
+
+
+# Bloque 1
+modelo[0,0] = c(8,9)
+modelo[0,1] = c(7)
+modelo[0,2] = c(6,7)
+modelo[0,3] = c(5)
+
+#Bloque 2
+modelo[1,0] = c(6)
+modelo[1,1] = c(7,8)
+modelo[1,2] = c(5)
+modelo[1,3] = c(6,7)
+
+#Bloque 3
+modelo[2,0] = c(7,8)
+modelo[2,1] = c(6)
+modelo[2,2] = c(5)
+modelo[2,3] = c(4)
+
+#Bloque 4
+modelo[3,0] = c(6)
+modelo[3,1] = c(5)
+modelo[3,2] = c(7,8)
+modelo[3,3] = c(6,7)
+
+#Bloque 5  
+modelo[4,0] = c(8,9)
+modelo[4,1] = c(7,8)
+modelo[4,2] = c(6)
+modelo[4,3] = c(5)
+
+#Bloque 6
+modelo[5,0] = c(5)
+modelo[5,1] = c(6,7)
+modelo[5,2] = c(7,8)
+modelo[5,3] = c(4)
+
+#Bloque 7
+modelo[6,0] = c(9,10)
+modelo[6,1] = c(6)
+modelo[6,2] = c(5)
+modelo[6,3] = c(7,8)
+
+# Cada cambio en el modelo deberia actualizar la celda ij de la matriz S
+
+# Para imprimir la matriz s
+
+print(modelo.S)
+
+# Para imprimir la matriz de rangos
+print(modelo.R)
+
+
+# Para calcular el estadistico de Friedman
+friedman_statistic = modelo.friedman_statistic()
+
+print(friedman_statistic)
+
+# Para imprimir el vector file de valores es
+print(modelo.E)
+
+# Para imprimir el vector de varianzas es
+print(modelo.V)
+
+# Notacion para sumas por bloques, tratamientos y observaciones
+int i=0
+int j=0
+int l=0
+
+sum(modelo[i, j,])
+sum(modelo[i, ,])
+sum(modelo[, j,]) # si j=0 entonces c(8,9,6,7,8,6,8,9,5,9,10)
+sum(modelo[i, , l])
+sum(modelo[, j, l])
+sum(modelo[i, j, l])
+sum(modelo[, , ])
+
+# Notacion para promedios por bloques, tratamientos y observaciones
+# la expresion modelo.*** retorna en un vector los valores que corresponden
+mean(modelo[i, j,])
+mean(modelo[i, ,])
+mean(modelo[, j,])
+mean(modelo[i, , l])
+mean(modelo[, j, l])
+mean(modelo[i, j, l])
+mean(modelo[, , ])
+

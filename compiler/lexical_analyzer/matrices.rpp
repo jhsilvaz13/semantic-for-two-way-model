@@ -1,0 +1,37 @@
+# Vector
+v <- 1:12
+
+# Matrices
+m1 <- matrix(1:12)
+m2 <- matrix(1:12, nrow = 3, ncol = 4)
+m3 <- matrix(1:12, nrow = 4, ncol = 3)
+
+# Recycling
+m4 <- matrix(1:12, nrow = 5, ncol = 4)
+
+# cbind y rbind
+v1 <- 1:4
+v2 <- 5:8
+v3 <- 9:12
+
+m5 <- rbind(v1, v2, v3)
+m6 <- cbind(v1, v2, v3)
+
+# NA
+m7 <- rbind(c(NA,1,2), c(3,4,NA))
+
+# Array
+a1 <- array(1:8, dim = c(2,2,2))
+
+# 1. Crear estructura vacía de 2x3x2
+mi_array <- array(0, dim = c(2, 3, 2))
+
+# 2. Asignar valores uno por uno [fila, columna, capa]
+mi_array[1, 1, 1] <- 15.5
+mi_array[1, 2, 1] <- 10.2
+mi_array[2, 1, 2] <- 44.0
+
+print("Array con valores asignados:")
+print('Array con valores asignados:')
+
+print(mi_array)

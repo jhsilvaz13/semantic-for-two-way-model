@@ -1,0 +1,10 @@
+# Definiciones de constantes (Macros)
+
+
+
+# Función para preparar los datos
+function normalizar_matriz(datos) {
+    n <- length(datos)
+    media <- mean(datos)
+    return (datos - media) / (sum(datos) +  0.001)
+}

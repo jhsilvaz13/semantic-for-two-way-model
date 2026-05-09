@@ -1,0 +1,155 @@
+digraph fprocess_fsm {
+    rankdir=LR;
+    node [shape=circle, fontsize=10];
+
+    // Terminal states
+    S0  [label="0\nError", shape=doublecircle];
+    S30 [label="30\nSuccess", shape=doublecircle];
+
+    // Normal states
+    S1  [label="1\nInitial"];
+    S2  [label="2\nBOM byte 2"];
+    S3  [label="3\nBOM byte 3"];
+    S4  [label="4\nLeading WS"];
+    S5  [label="5\nComment"];
+    S6  [label="6\nRead alpha"];
+    S7  [label="7\nAfter alpha"];
+    S8  [label="8\nBegin betas"];
+    S9  [label="9\nComment betas"];
+    S10 [label="10\nRead beta"];
+    S11 [label="11\nAfter beta"];
+    S12 [label="12\nBetween betas"];
+    S13 [label="13\nSkip sep betas"];
+    S14 [label="14\nBegin taus"];
+    S15 [label="15\nComment taus"];
+    S16 [label="16\nRead tau"];
+    S17 [label="17\nAfter tau"];
+    S18 [label="18\nBetween taus"];
+    S19 [label="19\nSkip sep taus"];
+    S20 [label="20\nMatrix / Sigma"];
+    S21 [label="21\nComment matrix"];
+    S22 [label="22\nRead matrix data"];
+    S23 [label="23\nAfter cell entry"];
+    S24 [label="24\nEnd row comma"];
+    S25 [label="25\nCell continuation"];
+    S26 [label="26\nRead sigma"];
+    S27 [label="27\nAfter sigma"];
+    S28 [label="28\nBetween sigmas"];
+    S29 [label="29\nTrailing sigma comma"];
+    S31 [label="31\nNext row"];
+
+    // Initial transitions
+    S1 -> S4  [label="is_space"];
+    S1 -> S6  [label="begins_num"];
+    S1 -> S2  [label="0xEF"];
+    S1 -> S5  [label="#"];
+
+    // BOM
+    S2 -> S3  [label="0xBB"];
+    S2 -> S0  [label="else"];
+    S3 -> S4  [label="0xBF"];
+
+    // Leading whitespace / comments
+    S4 -> S4  [label="is_space"];
+    S4 -> S5  [label="#"];
+    S4 -> S6  [label="begins_num"];
+
+    S5 -> S4  [label="\\n"];
+    S5 -> S5  [label="other"];
+
+    // Alpha
+    S6 -> S7  [label="separator"];
+    S6 -> S6  [label="other"];
+
+    S7 -> S7  [label="space or ,"];
+    S7 -> S8  [label="\\n"];
+
+    // Betas
+    S8 -> S8  [label="space"];
+    S8 -> S9  [label="#"];
+    S8 -> S10 [label="begins_num"];
+
+    S9 -> S8  [label="\\n"];
+    S9 -> S9  [label="other"];
+
+    S10 -> S11 [label="separator"];
+    S10 -> S10 [label="other"];
+
+    S11 -> S11 [label="space"];
+    S11 -> S12 [label=","];
+    S11 -> S14 [label="\\n"];
+
+    S12 -> S12 [label="space"];
+    S12 -> S13 [label=","];
+    S12 -> S10 [label="begins_num"];
+    S12 -> S14 [label="\\n"];
+
+    S13 -> S13 [label="space or ,"];
+    S13 -> S14 [label="\\n"];
+
+    // Taus
+    S14 -> S14 [label="space"];
+    S14 -> S15 [label="#"];
+    S14 -> S16 [label="begins_num"];
+
+    S15 -> S14 [label="\\n"];
+    S15 -> S15 [label="other"];
+
+    S16 -> S17 [label="separator"];
+    S16 -> S16 [label="other"];
+
+    S17 -> S17 [label="space"];
+    S17 -> S18 [label=","];
+    S17 -> S20 [label="\\n"];
+
+    S18 -> S18 [label="space"];
+    S18 -> S19 [label=","];
+    S18 -> S16 [label="begins_num"];
+    S18 -> S20 [label="\\n"];
+
+    S19 -> S19 [label="space or ,"];
+    S19 -> S20 [label="\\n"];
+
+    // Matrix / sigma
+    S20 -> S20 [label="space"];
+    S20 -> S21 [label="#"];
+    S20 -> S22 [label="begins_num && count_n>0"];
+    S20 -> S26 [label="begins_num && count_n==0"];
+
+    S21 -> S20 [label="\\n"];
+    S21 -> S21 [label="other"];
+
+    S22 -> S23 [label="separator"];
+    S22 -> S22 [label="other"];
+
+    S23 -> S23 [label="space"];
+    S23 -> S31 [label=", && count_m>0"];
+    S23 -> S24 [label=", && count_m==0"];
+    S23 -> S20 [label="\\n && count_m==0"];
+    S23 -> S25 [label="|"];
+
+    S24 -> S24 [label="space or ,"];
+    S24 -> S20 [label="\\n"];
+
+    S25 -> S25 [label="space"];
+    S25 -> S22 [label="begins_num"];
+
+    S31 -> S31 [label="space"];
+    S31 -> S22 [label="begins_num"];
+
+    // Sigma
+    S26 -> S27 [label="separator"];
+    S26 -> S26 [label="other"];
+
+    S27 -> S27 [label="space"];
+    S27 -> S28 [label=","];
+    S27 -> S30 [label="\\n && count_m==0"];
+
+    S28 -> S28 [label="space"];
+    S28 -> S29 [label=", && count_m==0"];
+    S28 -> S26 [label="begins_num && count_m>0"];
+    S28 -> S30 [label="\\n && count_m==0"];
+
+    S29 -> S29 [label="space or ,"];
+    S29 -> S30 [label="\\n && count_m==0"];
+}

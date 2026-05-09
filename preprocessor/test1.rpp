@@ -1,0 +1,37 @@
+#include "utilidades_stats.h"
+
+#define N_TRATAMIENTOS 3
+#define FILAS 10
+
+# Inicio del Programa de Prueba de Friedman
+print("Iniciando Analisis Estadistico...")
+
+# Creación de matrices y vectores
+datos_brutos <- c(12.5, 14.2, 10.8, 22.1, 15.0, 18.3)
+matriz_resultados <- matrix(datos_brutos, nrow = FILAS, ncol = N_TRATAMIENTOS)
+
+# Operaciones Aritméticas y Especiales
+pesos <- c(0.5, 1.2, 0.8)
+matriz_ponderada <- matriz_resultados %*% pesos  # Multiplicación matricial
+residuo <- (matriz_ponderada %% 2) %/% 1          # Módulo y División entera
+
+# Lógica de Control y Funciones de tu Lexer
+if (sum(matriz_ponderada) > 100.0) {
+    print("Umbral excedido")
+    
+    # Llamada a función del include
+    matriz_final <- normalizar_matriz(matriz_ponderada)
+} else {
+    matriz_final <- matriz_ponderada * ALPHA
+}
+
+# Bloque específico de Friedman (según tus reglas especiales)
+friedman_test <- friedman(matriz_final, blocks = FILAS, treatments = N_TRATAMIENTOS)
+
+# Validación de resultados con operadores relacionales y lógicos
+while (length(matriz_final) >= 1 && !False) {
+    if (friedman_test != NA && friedman_test < 0.01) {
+        print("Resultado Significativo")
+    }
+    return friedman_test
+}

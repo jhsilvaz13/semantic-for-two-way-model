@@ -1,0 +1,149 @@
+/* Definiciones, estensiones y 
+   expresiones regulares para numero */
+   
+   
+/* Numero real */
+
+digito ::= [0-9]
+digitos ::= digito*
+Num_Real ::= digitos ('.' digitos)? ( 'E' [+-]? digitos )?
+
+
+/* Numero Complejo */
+
+Num_Compl ::= Num_Real '+' Num_Real 'i'
+
+
+/* Identificador */
+
+Letra ::= [a-zA-Z]
+
+Id ::= Letra (Letra | digito)*
+
+
+
+/* GLC lenguaje DiUNisio 
+   diseñada para YACC */
+
+
+Progr ::= 'ALGORITMO' Id Params ':' Conj_def_func Bloque '.'
+
+Params ::= '(' ( Lista_Ids )? ')'
+
+Lista_Ids ::= Id ',' Lista_Ids | Id 
+
+
+/* Cuerpo del programa */
+
+Bloque ::= '{' Sec_sents '}'
+         | Sent
+
+Sec_sents ::= Sent Sec_sents 
+            | Sent
+            
+            
+Sent ::= Bloque
+        | Sent_Asig ';'
+        | Sent_Si ';'
+        | Sent_Mientras ';'
+        | Sent_Ret ';'
+        
+
+/* Expresiones */
+
+Tipo_dato ::= 'entero'
+            | 'flotante'
+            | 'cadena'
+            | 'booleano'
+            
+/* Definición de función */
+
+Def_func ::= 'def' Tipo_dato Id Def_params ':' Bolque
+
+
+Def_params ::= '(' ( Def_Lista_param )? ')'
+
+Def_Lista_param ::= Tipo_dato Id ',' Lista_Ids | Tipo_dato Id
+
+
+Conj_def_func ::= ( Lista_def_func )?
+
+Lista_def_func ::= Def_func ',' Lista_def_func | Def_func 
+
+
+/* Función */
+
+Func ::= Id Params
+
+
+/* Expresiones */
+
+/* Expresión Algebraica */
+
+Expr_Alg ::= Expr_Alg '+' Term_Alg
+    | Expr_Alg '-' Term_Alg
+    | Term_Alg
+
+Term_Alg ::= Term_Alg '*' Fact_Alg
+    | Term_Alg '/' Fact_Alg
+    | Fact_Alg
+
+Fact_Alg ::= '(' Expr_Alg ')'
+    | Id
+    | Num_Real
+    | Func
+
+
+/* Expresión Relacional */
+
+Oper_Rel ::= '<'
+           | '<='
+           | '>'
+           | '>='
+           | '!='
+
+Expr_Rel ::= Expr_Alg Oper_Rel Expr_Alg
+
+/* Expresión Booleana */
+
+Expr_Bool ::= Expr_Bool 'or' Term_Bool
+    | Term_Bool
+    
+Term_Bool ::= Term_Bool 'and' Fact_Bool
+            | Fact_Bool
+
+Fact_Bool ::= 'not' Fact_Bool
+    | '(' Expr_Bool ')'
+    | 'true'
+    | 'false'
+    | Expr_rel
+
+
+
+/* Posibles sentencias que acepta el compilador */
+
+
+/* Sentencia de asignación */
+
+
+Sent_Asig ::= Id '=' Expr_Alg
+            | Id '=' Num_Compl 
+
+
+/* Sentencia Si  */
+
+
+Sent_Si ::= 'si' '(' Expr_Bool ')' Bloque ( 'sino' Bloque )?
+
+
+/* Sentencia mientras  */
+
+
+Sent_Mientras ::= 'mientras' '(' Expr_Bool ')' Bloque 
+
+
+/* Sentencia para retornar  */
+
+
+Sent_Ret ::= 'retornar' Expr_Alg
+
